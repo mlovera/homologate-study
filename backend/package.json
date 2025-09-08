@@ -1,0 +1,35 @@
+{
+  "name": "study-homologator",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "npx ts-node src/index.ts",
+    "build": "npx tsc",
+    "start": "node dist/index.js",
+    "ic": "npx ts-node ic.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.9.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "@langchain/community": "^0.3.15",
+    "@langchain/core": "^0.3.17",
+    "@langchain/ollama": "^0.1.2",
+    "@langchain/openai": "^0.3.12",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "langchain": "^0.3.5",
+    "polly-js": "^1.8.3",
+    "zod": "^3.23.8"
+  }
+}
