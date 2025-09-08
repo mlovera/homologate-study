@@ -1,9 +1,8 @@
 import { config } from './config';
 import { ChatPromptTemplate } from "@langchain/core/prompts";
 import { ChatOllama } from "@langchain/ollama";
-import { ZodTypeAny } from "zod";
+import { z } from "zod";
 import { ChatOpenAI } from '@langchain/openai';
-import { BaseChatModel } from '@langchain/core/language_models/chat_models';
 import { Model } from './enums/model';
 import { LLMInsuranceCoverageResult, LLMInsuranceCoverageSchema } from './schemas/llm-insurance-coverage';
 
@@ -13,7 +12,7 @@ import { LLMInsuranceCoverageResult, LLMInsuranceCoverageSchema } from './schema
  * It supports both OpenAI and Ollama models.
  */
 class LLM {
-    private readonly model: BaseChatModel;
+    private readonly model: ChatOpenAI | ChatOllama;
 
     constructor(defaultModel: Model = Model.OpenAI) {
         switch (defaultModel) {
@@ -21,7 +20,7 @@ class LLM {
                 this.model = new ChatOpenAI({
                     model: config.openai.model,
                     openAIApiKey: config.openai.apiKey
-                })
+                });
                 break;
             case Model.Ollama:
                 this.model = new ChatOllama({
@@ -38,11 +37,13 @@ class LLM {
     }
 
     public async queryMessagesWithStructuredOutput(
-        prompt: ChatPromptTemplate<any, any>,
-        schema: ZodTypeAny,
+        prompt: ChatPromptTemplate,
+        schema: z.ZodSchema<LLMInsuranceCoverageResult>,
         params: Record<string, string>
-    ) {
-        const structuredLlm = this.model.withStructuredOutput(schema, {"name": "insurance_coverage"})
+    ): Promise<LLMInsuranceCoverageResult> {
+        const structuredLlm = this.model.withStructuredOutput(schema, {
+            name: "insurance_coverage"
+        });
         const chain = prompt.pipe(structuredLlm);
 
         return await chain.invoke(params);
@@ -62,7 +63,7 @@ async function homologateStudies() {
         prompt, 
         LLMInsuranceCoverageSchema,
         {input: 'urotac'}
-    )
+    );
 
     console.log(result);
 }

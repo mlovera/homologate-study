@@ -12,7 +12,7 @@ button.addEventListener('click', async e => {
         // Avoid 404 error if / is present
         input = input.replace('/',' ')
 
-        const response = await fetch(`http://localhost:3000/homologate-study/${input}`);
+        const response = await fetch(`/homologate-study/${input}`);
         const data = await response.json();
 
         if (!response.ok) {

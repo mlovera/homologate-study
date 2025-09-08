@@ -6,20 +6,21 @@ A full-stack application for validating medical study coverage against insurance
 
 ```
 insurance_coverage/
-├── backend/                 # Node.js/Express API server
-│   ├── src/
-│   │   ├── ic.ts           # Command-line script for testing
-│   │   ├── index.ts        # Main server entry point
-│   │   ├── insurance-coverage.ts  # Core coverage logic
-│   │   ├── config.ts       # Environment configuration
-│   │   ├── enums/          # Type definitions
-│   │   └── schemas/        # Zod validation schemas
-│   ├── package.json
-│   └── Dockerfile
-├── frontend/               # HTML/CSS/JS client
+├── src/                    # Node.js/Express API server source
+│   ├── ic.ts              # Command-line script for testing
+│   ├── index.ts           # Main server entry point
+│   ├── insurance-coverage.ts  # Core coverage logic
+│   ├── config.ts          # Environment configuration
+│   ├── enums/             # Type definitions
+│   └── schemas/           # Zod validation schemas
+├── frontend/              # HTML/CSS/JS client
 │   ├── index.html
 │   ├── main.js
 │   └── style.css
+├── package.json           # Dependencies and scripts
+├── tsconfig.json          # TypeScript configuration
+├── Dockerfile             # Container configuration
+├── env.example            # Environment variables template
 └── README.md
 ```
 
@@ -39,32 +40,31 @@ insurance_coverage/
    cd insurance_coverage
    ```
 
-2. **Install backend dependencies**
+2. **Install dependencies**
    ```bash
-   cd backend
    npm install
    ```
 
 3. **Set up environment variables**
    ```bash
-   cp backend/env.example backend/.env
-   # Edit backend/.env with your configuration
+   cp env.example .env
+   # Edit .env with your configuration
    ```
 
-4. **Start the backend server**
+4. **Start the server**
    ```bash
    npm run dev
    ```
 
-5. **Open the frontend**
-   - Open `frontend/index.html` in your browser
-   - Or serve it with a local server
+5. **Open the application**
+   - Open `http://localhost:3000` in your browser
+   - The frontend will be automatically served by the backend
 
 ## 🔧 Configuration
 
 ### Environment Variables
 
-Create a `.env` file in the `backend/` directory with the following variables:
+Create a `.env` file in the root directory with the following variables:
 
 ```env
 # OpenAI Configuration (for production)
@@ -86,7 +86,7 @@ The system supports two AI models:
 
 ### Web Interface
 
-1. Open `frontend/index.html` in your browser
+1. Open `http://localhost:3000` in your browser
 2. Enter a medical study description (e.g., "urotac", "resonancia de cabeza")
 3. Click "Check" to get coverage information
 4. View the coverage result and reasoning
@@ -102,7 +102,6 @@ The system supports two AI models:
 Use the `ic.ts` script for command-line testing:
 
 ```bash
-cd backend
 npm run ic
 ```
 
@@ -110,27 +109,26 @@ This will test the coverage validation with a predefined study.
 
 ## 🛠️ Development
 
-### Backend Development
+### Development
 
 ```bash
-cd backend
-npm run dev      # Start development server
+npm run dev      # Start development server with hot reload
 npm run build    # Build TypeScript
 npm start        # Start production server
+npm run ic       # Run command-line testing script
 ```
 
 ### Frontend Development
 
-The frontend is a simple HTML/CSS/JS application that can be opened directly in a browser or served with any static file server.
+The frontend is automatically served by the Express server and can be accessed at `http://localhost:3000`.
 
 ## 🐳 Docker Support
 
-The backend includes a Dockerfile for containerized deployment:
+The project includes a Dockerfile for containerized deployment:
 
 ```bash
-cd backend
-docker build -t insurance-coverage-backend .
-docker run -p 3000:3000 insurance-coverage-backend
+docker build -t insurance-coverage .
+docker run -p 3000:3000 insurance-coverage
 ```
 
 ## 📋 Features
@@ -154,7 +152,7 @@ The system currently validates coverage for:
 - [Backend Documentation](backend/README.md) - Detailed backend setup and API documentation
 - [Frontend Documentation](frontend/README.md) - Frontend usage and customization guide
 - [IC Script Guide](backend/IC_SCRIPT_GUIDE.md) - Command-line testing tool documentation
-- [Environment Configuration](backend/env.example) - Environment variables template
+- [Environment Configuration](env.example) - Environment variables template
 
 ## 🤝 Contributing
 

@@ -1,5 +1,5 @@
 {
-  "name": "study-homologator",
+  "name": "insurance-coverage",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -7,16 +7,22 @@
     "dev": "npx ts-node src/index.ts",
     "build": "npx tsc",
     "start": "node dist/index.js",
-    "ic": "npx ts-node ic.ts"
+    "ic": "npx ts-node src/ic.ts"
   },
-  "keywords": [],
+  "keywords": [
+    "insurance",
+    "coverage",
+    "medical",
+    "ai",
+    "llm"
+  ],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "AI-powered medical study coverage validation system",
   "devDependencies": {
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
-    "@types/node": "^22.9.0",
+    "@types/node": "^22.18.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.6.3"
   },
