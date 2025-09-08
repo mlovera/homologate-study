@@ -1,26 +1,40 @@
 # Insurance Coverage Project
 
-A full-stack application for validating medical study coverage against insurance provider lists using AI/LLM technology. The system helps medical professionals determine if specific medical studies are covered by insurance and provides detailed reasoning for coverage decisions.
+A unified full-stack application for validating medical study coverage against insurance provider lists using AI/LLM technology. The system helps medical professionals determine if specific medical studies are covered by insurance and provides detailed reasoning for coverage decisions.
 
-## 🏗️ Project Structure
+## ✨ Key Features
+
+- **Unified Architecture**: Single server serves both API and frontend
+- **AI-Powered Coverage Validation**: Uses LLM to determine medical study coverage
+- **Multiple Model Support**: OpenAI and Ollama integration
+- **Structured Output**: Zod schema validation for consistent responses
+- **Web Interface**: Modern HTML/CSS/JS frontend
+- **REST API**: Programmatic access to coverage validation
+- **Command Line Tool**: Testing and development utilities
+- **Docker Support**: Containerized deployment ready
+
+## 🏗️ Unified Architecture
+
+This project uses a **unified architecture** where a single Express server handles both the API and serves the frontend files. This simplifies deployment and eliminates CORS issues.
 
 ```
 insurance_coverage/
-├── src/                    # Node.js/Express API server source
-│   ├── ic.ts              # Command-line script for testing
-│   ├── index.ts           # Main server entry point
+├── src/                    # Server source code
+│   ├── index.ts           # Main server (API + static file serving)
+│   ├── ic.ts              # Command-line testing script
 │   ├── insurance-coverage.ts  # Core coverage logic
 │   ├── config.ts          # Environment configuration
 │   ├── enums/             # Type definitions
 │   └── schemas/           # Zod validation schemas
-├── frontend/              # HTML/CSS/JS client
-│   ├── index.html
-│   ├── main.js
-│   └── style.css
+├── frontend/              # Static frontend files
+│   ├── index.html         # Main web interface
+│   ├── main.js            # Frontend JavaScript
+│   └── style.css          # Styling
 ├── package.json           # Dependencies and scripts
 ├── tsconfig.json          # TypeScript configuration
 ├── Dockerfile             # Container configuration
 ├── env.example            # Environment variables template
+├── LICENSE                # ISC License
 └── README.md
 ```
 
@@ -51,14 +65,14 @@ insurance_coverage/
    # Edit .env with your configuration
    ```
 
-4. **Start the server**
+4. **Start the unified server**
    ```bash
    npm run dev
    ```
 
-5. **Open the application**
+5. **Access the application**
    - Open `http://localhost:3000` in your browser
-   - The frontend will be automatically served by the backend
+   - The server automatically serves both API and frontend
 
 ## 🔧 Configuration
 
@@ -109,18 +123,26 @@ This will test the coverage validation with a predefined study.
 
 ## 🛠️ Development
 
-### Development
+### Available Scripts
 
 ```bash
-npm run dev      # Start development server with hot reload
-npm run build    # Build TypeScript
+npm run dev      # Start unified development server with hot reload
+npm run build    # Build TypeScript to JavaScript
 npm start        # Start production server
 npm run ic       # Run command-line testing script
 ```
 
+### Unified Development
+
+The project uses a unified architecture where:
+- **Single Server**: One Express server handles both API and frontend
+- **No CORS Issues**: Frontend and API are on the same origin
+- **Simplified Deployment**: One process to manage
+- **Static File Serving**: Express serves frontend files automatically
+
 ### Frontend Development
 
-The frontend is automatically served by the Express server and can be accessed at `http://localhost:3000`.
+The frontend is automatically served by the Express server at `http://localhost:3000`. No separate frontend server needed.
 
 ## 🐳 Docker Support
 
@@ -133,12 +155,15 @@ docker run -p 3000:3000 insurance-coverage
 
 ## 📋 Features
 
+- **Unified Architecture**: Single server for API and frontend
 - **AI-Powered Coverage Validation**: Uses LLM to determine medical study coverage
 - **Multiple Model Support**: OpenAI and Ollama integration
 - **Structured Output**: Zod schema validation for consistent responses
-- **Web Interface**: Simple HTML frontend for easy testing
+- **Modern Web Interface**: Clean HTML/CSS/JS frontend
 - **REST API**: Programmatic access to coverage validation
 - **Command Line Tool**: Testing and development utilities
+- **TypeScript**: Full type safety throughout the project
+- **Docker Ready**: Containerized deployment support
 
 ## 🔍 Coverage Types
 
@@ -149,10 +174,18 @@ The system currently validates coverage for:
 
 ## 📚 Documentation
 
-- [Backend Documentation](backend/README.md) - Detailed backend setup and API documentation
 - [Frontend Documentation](frontend/README.md) - Frontend usage and customization guide
-- [IC Script Guide](backend/IC_SCRIPT_GUIDE.md) - Command-line testing tool documentation
 - [Environment Configuration](env.example) - Environment variables template
+- [LICENSE](LICENSE) - ISC License file
+
+### Architecture Overview
+
+This project uses a **unified architecture** where a single Express server handles both the API endpoints and serves the frontend files. This approach provides several benefits:
+
+- **Simplified Deployment**: Only one server process to manage
+- **No CORS Issues**: Frontend and API share the same origin
+- **Easier Development**: Single command to start everything
+- **Better Performance**: No network overhead between frontend and API
 
 ## 🤝 Contributing
 
@@ -164,7 +197,7 @@ The system currently validates coverage for:
 
 ## 📄 License
 
-This project is licensed under the ISC License.
+This project is licensed under the ISC License. See the [LICENSE](LICENSE) file for details.
 
 ## 🆘 Support
 
